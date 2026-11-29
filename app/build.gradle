@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+def env = System.getenv()
+def releaseVersion = env['SORI_VERSION'] ?: '0.0.1'
+def versionParts = releaseVersion.tokenize('.').collect { it.toInteger() }
+
+android {
+    namespace 'com.sorirush.game'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.sorirush.game'
+        minSdk 24
+        targetSdk 34
+        versionCode versionParts[0] * 10000 + versionParts[1] * 100 + versionParts[2]
+        versionName releaseVersion
+    }
+
+    signingConfigs {
+        release {
+            if (env['SORI_KEYSTORE_PATH']) {
+                storeFile file(env['SORI_KEYSTORE_PATH'])
+                storePassword env['SORI_KEYSTORE_PASSWORD']
+                keyAlias env['SORI_KEY_ALIAS']
+                keyPassword env['SORI_KEYSTORE_PASSWORD']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (env['SORI_KEYSTORE_PATH']) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

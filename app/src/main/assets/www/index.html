@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07021a" />
+    <title>소리RUSH</title>
+    <link rel="stylesheet" href="css/dohyeon.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <style id="introCss">
+      #intro {
+        position: absolute;
+        inset: 0;
+        z-index: 60;
+        overflow: hidden;
+        background: radial-gradient(120% 70% at 50% 42%, #3a1660 0%, #1a0838 50%, #12052a 100%);
+        transition: opacity 0.45s ease;
+        touch-action: none;
+      }
+      #intro.out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #introC {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #intro .inBg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(40% 25% at 50% 45%, rgba(255, 80, 180, 0.18), transparent 70%),
+          radial-gradient(35% 22% at 50% 55%, rgba(60, 240, 255, 0.12), transparent 70%);
+        animation: inBg 4s ease-in-out infinite alternate;
+        will-change: opacity;
+      }
+      @keyframes inBg {
+        from {
+          opacity: 0.55;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      #intro .inLogo {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(var(--top) + 6%);
+        text-align: center;
+        font-family: var(--body);
+        font-size: 56px;
+        line-height: 1;
+        letter-spacing: 1px;
+        animation: inLogo 2.4s ease-in-out infinite;
+        will-change: transform;
+      }
+      #intro .inLogo .k {
+        background: linear-gradient(180deg, #fff 0%, #ffb0dc 45%, #ff3fa4 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 10px rgba(255, 63, 164, 0.7));
+      }
+      #intro .inLogo .r {
+        background: linear-gradient(180deg, #fff 0%, #a8fbff 45%, #18d8ff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 10px rgba(24, 216, 255, 0.7));
+      }
+      #intro .inLogo small {
+        display: block;
+        font-size: 14px;
+        letter-spacing: 6px;
+        color: #ffe9fb;
+        opacity: 0.75;
+        margin-top: 8px;
+      }
+      @keyframes inLogo {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-4px) scale(1.03);
+        }
+      }
+      #intro .inSpin {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        width: 64px;
+        height: 64px;
+        margin: -32px 0 0 -32px;
+        border-radius: 50%;
+        border: 5px solid rgba(255, 255, 255, 0.12);
+        border-top-color: #ff4fb0;
+        border-right-color: #3fe9ff;
+        animation: inSpin 0.8s linear infinite;
+        will-change: transform;
+      }
+      #intro .inSpin.hide {
+        display: none;
+      }
+      @keyframes inSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      #intro .inFlash {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+          60% 45% at 50% 47%,
+          #fff 0%,
+          #ffd1ef 30%,
+          rgba(255, 90, 190, 0.65) 60%,
+          rgba(40, 10, 80, 0.85) 100%
+        );
+      }
+      #intro .inFlash.on {
+        animation: inFlash 0.55s ease-out forwards;
+      }
+      @keyframes inFlash {
+        0% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.88;
+        }
+      }
+      #intro .inBusy {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        width: 110px;
+        height: 110px;
+        margin: -55px 0 0 -55px;
+        display: none;
+        pointer-events: none;
+      }
+      #intro .inFlash.on + .inBusy {
+        display: block;
+      }
+      #intro .inBusy i {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 18px;
+        height: 18px;
+        margin: -9px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow:
+          0 0 14px #ff5fc0,
+          0 0 26px #3fe9ff;
+        animation: inOrb 1.1s linear infinite;
+        will-change: transform;
+      }
+      #intro .inBusy i:nth-child(2) {
+        animation-delay: -0.275s;
+        background: #ffd23f;
+      }
+      #intro .inBusy i:nth-child(3) {
+        animation-delay: -0.55s;
+        background: #3dffa8;
+      }
+      #intro .inBusy i:nth-child(4) {
+        animation-delay: -0.825s;
+        background: #3dc5ff;
+      }
+      @keyframes inOrb {
+        from {
+          transform: rotate(0deg) translateX(42px) scale(1);
+        }
+        50% {
+          transform: rotate(180deg) translateX(42px) scale(0.6);
+        }
+        to {
+          transform: rotate(360deg) translateX(42px) scale(1);
+        }
+      }
+      #intro .inBottom {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(var(--bot) + 5%);
+        padding: 0 9%;
+        text-align: center;
+      }
+      #intro .inLanes {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      #intro .inLanes i {
+        width: 46px;
+        height: 8px;
+        border-radius: 5px;
+        opacity: 0.35;
+        animation: inLane 2s ease-in-out infinite;
+        will-change: opacity, transform;
+      }
+      #intro .inLanes i:nth-child(1) {
+        background: var(--l0);
+        animation-delay: 0s;
+      }
+      #intro .inLanes i:nth-child(2) {
+        background: var(--l1);
+        animation-delay: 0.25s;
+      }
+      #intro .inLanes i:nth-child(3) {
+        background: var(--l2);
+        animation-delay: 0.5s;
+      }
+      #intro .inLanes i:nth-child(4) {
+        background: var(--l3);
+        animation-delay: 0.75s;
+      }
+      @keyframes inLane {
+        0%,
+        60%,
+        100% {
+          opacity: 0.3;
+          transform: scaleY(1);
+        }
+        20% {
+          opacity: 1;
+          transform: scaleY(1.8);
+        }
+      }
+      #intro .inBar {
+        height: 12px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+      }
+      #intro .inBar b {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: 8px;
+        background: linear-gradient(90deg, var(--l0), var(--l1), var(--l2), var(--l3));
+        box-shadow: 0 0 12px rgba(255, 120, 220, 0.8);
+        transition: width 0.25s ease;
+      }
+      #intro .inStep {
+        margin-top: 10px;
+        font-family: var(--body);
+        font-size: 17px;
+        color: #fff;
+      }
+      #intro .inStep span {
+        color: var(--accent);
+      }
+      #intro .inTip {
+        margin-top: 6px;
+        font-family: var(--body);
+        font-size: 14px;
+        color: var(--mut);
+        min-height: 36px;
+        transition: opacity 0.3s;
+      }
+      #intro .inTap {
+        margin-top: 8px;
+        font-family: var(--body);
+        font-size: 24px;
+        color: #fff;
+        text-shadow:
+          0 0 12px #ff4fb0,
+          0 0 22px #3fe9ff;
+        animation: inTap 1.1s ease-in-out infinite;
+      }
+      #intro .inTap.hidden {
+        display: none;
+      }
+      @keyframes inTap {
+        0%,
+        100% {
+          opacity: 0.55;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.08);
+        }
+      }
+      body.booting #menu,
+      body.booting #nav {
+        visibility: hidden;
+      }
+    </style>
+  </head>
+  <body class="booting">
+    <div id="wrap">
+      <div id="intro">
+        <div class="inBg"></div>
+        <canvas id="introC"></canvas>
+        <div class="inLogo">
+          <span class="k">소리</span><span class="r">RUSH</span><small>RHYTHM · GAME</small>
+        </div>
+        <div class="inSpin" id="inSpin"></div>
+        <div class="inFlash" id="inFlash"></div>
+        <div class="inBusy"><i></i><i></i><i></i><i></i></div>
+        <div class="inBottom">
+          <div class="inLanes"><i></i><i></i><i></i><i></i></div>
+          <div class="inBar"><b id="inFill"></b></div>
+          <div class="inStep" id="inStep">Membuka panggung…</div>
+          <div class="inTip" id="inTip"></div>
+          <div class="inTap hidden" id="inTap">Ketuk untuk mulai</div>
+        </div>
+      </div>
+      <video id="bgv" playsinline muted preload="auto"></video>
+      <canvas id="c3d"></canvas>
+      <canvas id="c"></canvas>
+      <div id="grain"></div>
+      <button id="pauseBtn" class="hidden">II</button>
+      <div id="itemBtns" class="hidden"></div>
+      <button id="odBtn" class="hidden">⚡</button>
+
+      <section class="screen home withNav" id="menu">
+        <div class="topbar">
+          <div class="coins"><i data-ic="coin"></i><span class="coinTxt">0</span></div>
+          <div class="tb-right">
+            <button class="pill gift hidden" id="dailyBtn">
+              <i data-ic="gift"></i><span>Ambil +50</span>
+            </button>
+            <button class="iconBtn" id="musicBtn"><i data-ic="sound"></i></button>
+            <button class="iconBtn" id="setBtn"><i data-ic="gear"></i></button>
+          </div>
+        </div>
+        <img id="logo" class="logo" src="img/logo.png" alt="소리RUSH" />
+        <div class="spacer"></div>
+        <div class="contCard" id="contCard">
+          <img class="cov" id="contCover" alt="" />
+          <div class="t">
+            <small id="contLabel">Terakhir dimainkan</small>
+            <div class="n" id="contName">-</div>
+            <div class="s" id="contInfo">-</div>
+          </div>
+          <button class="btn primary" id="contBtn">Gas!</button>
+        </div>
+        <div class="homeRow">
+          <button class="btn dark" id="homeSongs"><i data-ic="music"></i> Semua lagu</button>
+          <button class="btn dark" id="homeTheme">
+            <i data-ic="palette"></i> <span id="homeThemeName">Tema</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen top hidden" id="songs">
+        <div class="topbar">
+          <h2 class="ttl">Lagu</h2>
+          <div class="coins"><i data-ic="coin"></i><span class="coinTxt">0</span></div>
+        </div>
+        <div class="tabs scroll" id="plTabs"></div>
+        <div class="plBar hidden" id="plBar">
+          <button class="btn primary sm" id="plPlay"><i data-ic="play"></i> Main berurutan</button>
+          <span class="plCount" id="plCount"></span>
+          <button class="iconBtn" id="plMore"><i data-ic="dots"></i></button>
+        </div>
+        <div class="list" id="list"></div>
+        <button class="fab" id="fabAdd"><i data-ic="plus"></i></button>
+        <input type="file" id="file" accept="audio/*,video/*" class="hidden" />
+        <input type="file" id="vfile" accept="video/*" class="hidden" />
+        <input type="file" id="cfile" accept="image/*" class="hidden" />
+      </section>
+
+      <section class="screen hidden" id="diffScr">
+        <button class="iconBtn backTL" id="dBack"><i data-ic="back"></i></button>
+        <img class="bigCover" id="dCover" alt="" />
+        <h2 id="dName">Lagu</h2>
+        <p class="sub" id="dInfo">-</p>
+        <div class="diff">
+          <button class="dbtn d0" data-d="0"><b>Gampang</b><small id="best0">-</small></button>
+          <button class="dbtn d1" data-d="1"><b>Sedang</b><small id="best1">-</small></button>
+          <button class="dbtn d2" data-d="2"><b>Susah</b><small id="best2">-</small></button>
+        </div>
+        <button class="btn ghost sm" id="dEdit"><i data-ic="edit"></i> Ubah lagu</button>
+      </section>
+
+      <section class="screen top hidden" id="loScr">
+        <div class="topbar">
+          <button class="iconBtn" id="loBack"><i data-ic="back"></i></button>
+          <h2 class="ttl">Siap-siap!</h2>
+          <div class="coins"><i data-ic="coin"></i><span class="coinTxt">0</span></div>
+        </div>
+        <div class="loHead">
+          <div id="loTitle" class="n">-</div>
+          <div id="loDiff" class="s">-</div>
+        </div>
+        <div id="loSlots" class="slots">Bawa item</div>
+        <div class="grid" id="loGrid"></div>
+        <p class="note" id="loNote"></p>
+        <button class="btn primary big wide" id="loStart">Gas!</button>
+        <button class="btn ghost sm" id="loShop"><i data-ic="shop"></i> Beli item dulu</button>
+      </section>
+
+      <section class="screen top hidden" id="editScr">
+        <div class="topbar">
+          <button class="iconBtn" id="eCancel"><i data-ic="back"></i></button>
+          <h2 class="ttl" id="eTitle">Ubah lagu</h2>
+          <span></span>
+        </div>
+        <div class="form">
+          <div class="coverRow">
+            <img class="cov" id="coverPrev" alt="" />
+            <div class="col">
+              <span class="lbl">Foto sampul</span>
+              <div class="seg">
+                <button id="fCovAdd">Pilih gambar</button
+                ><button id="fCovDel">Pakai otomatis</button>
+              </div>
+            </div>
+          </div>
+          <label>Nama lagu<input type="text" id="fName" maxlength="28" autocomplete="off" /></label>
+          <div id="genFields" class="fgroup">
+            <label
+              >Tempo <b id="vBpm">120 BPM</b
+              ><input type="range" id="fBpm" min="70" max="180" step="5"
+            /></label>
+            <label
+              >Suasana
+              <div class="seg" id="segMood">
+                <button data-v="minor">Gelap</button><button data-v="major">Ceria</button
+                ><button data-v="blues">Blues</button>
+              </div></label
+            >
+            <label
+              >Panjang
+              <div class="seg" id="segBars">
+                <button data-v="16">Pendek</button><button data-v="32">Sedang</button
+                ><button data-v="48">Panjang</button>
+              </div></label
+            >
+            <label
+              >Melodi <b id="vSeed">#1</b>
+              <div class="seg"><button id="fReroll">Acak melodi baru</button></div></label
+            >
+            <div class="note">
+              Tiap nomor melodi = lagu yang beda. Ganti-ganti terus simpan, not-nya ikut berubah.
+            </div>
+          </div>
+          <div id="audFields" class="fgroup">
+            <label
+              >Geser timing <b id="vOff">0 ms</b
+              ><input type="range" id="fOff" min="-300" max="300" step="10"
+            /></label>
+            <div class="note">Not kecepetan dari musik? Geser ke kanan. Telat? Geser ke kiri.</div>
+            <label
+              >Kepadatan not
+              <div class="seg" id="segDens">
+                <button data-v="0.7">Jarang</button><button data-v="1">Normal</button
+                ><button data-v="1.3">Ramai</button>
+              </div></label
+            >
+            <div class="note" id="audInfo"></div>
+          </div>
+          <div class="fgroup">
+            <label
+              >Video latar <b id="vVid">Nggak ada</b>
+              <div class="seg">
+                <button id="fVidAdd">Pilih video</button><button id="fVidDel">Hapus video</button>
+              </div></label
+            >
+            <label id="vOffWrap"
+              >Geser video <b id="vVOff">0.0 s</b
+              ><input type="range" id="fVOff" min="-10" max="10" step="0.1"
+            /></label>
+            <div class="note">Videonya diputar di belakang jalur not tanpa suara.</div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="eSave">Simpan</button>
+          <button class="btn danger" id="eDel">Hapus lagu</button>
+        </div>
+      </section>
+
+      <section class="screen top hidden" id="shopScr">
+        <div class="topbar">
+          <button class="iconBtn hidden" id="shopBack"><i data-ic="back"></i></button>
+          <h2 class="ttl">Toko</h2>
+          <div class="coins"><i data-ic="coin"></i><span class="coinTxt">0</span></div>
+        </div>
+        <div class="tabs" id="shopTabs">
+          <button data-tab="item">Item</button><button data-tab="perma">Permanen</button
+          ><button data-tab="skin">Skin</button>
+        </div>
+        <div class="grid cols2" id="shopGrid"></div>
+      </section>
+
+      <section class="screen top hidden withNav" id="mgScr">
+        <div class="topbar">
+          <h2 class="ttl">Main-main</h2>
+          <div class="coins"><i data-ic="coin"></i><span class="coinTxt">0</span></div>
+        </div>
+        <div class="mgMeter">
+          <span id="mgMeterTxt">Koin minigame hari ini 0/100</span>
+          <div class="bar"><i id="mgMeterBar"></i></div>
+        </div>
+        <div class="grid cols2" id="mgGrid"></div>
+      </section>
+      <section class="screen top hidden" id="mgPlay">
+        <div class="topbar">
+          <button class="iconBtn" id="mgpBack"><i data-ic="back"></i></button>
+          <h2 class="ttl" id="mgpTitle">-</h2>
+          <div class="mgScore" id="mgpScore"></div>
+        </div>
+        <div class="mgArea" id="mgArea"></div>
+      </section>
+
+      <section class="screen top hidden" id="themeScr">
+        <div class="topbar">
+          <h2 class="ttl">Tema</h2>
+          <div class="coins"><i data-ic="coin"></i><span class="coinTxt">0</span></div>
+        </div>
+        <p class="note">Tap kartu buat lihat temanya di latar.</p>
+        <div class="grid" id="themeGrid"></div>
+      </section>
+
+      <section class="screen hidden" id="loadScr">
+        <h2 id="lTitle">Lagi baca lagunya…</h2>
+        <div class="bar"><i id="lBar"></i></div>
+        <p class="sub" id="lInfo"></p>
+        <button class="btn dark sm hidden" id="lSkip" style="margin-top: 14px">
+          Lewati AI (pakai nada cepat)
+        </button>
+      </section>
+
+      <section class="screen hidden" id="pauseScr">
+        <h2>Jeda dulu</h2>
+        <div class="diff">
+          <button class="btn primary" id="pResume">Lanjut</button>
+          <button class="btn dark" id="pRetry">Ulang</button>
+          <button class="btn danger" id="pQuit">Keluar</button>
+        </div>
+      </section>
+
+      <section class="screen hidden" id="result">
+        <div class="resBg" id="resBg"></div>
+        <p id="resTitle" class="resTitle">-</p>
+        <div class="grade" id="grade">S</div>
+        <div class="resScore" id="resScore">0</div>
+        <div class="stats" id="resStats"></div>
+        <div class="coinBox" id="resCoins"></div>
+        <div class="qPanel hidden" id="qPanel"></div>
+        <div class="row" id="resBtns">
+          <button class="btn dark" id="retry">Ulang</button>
+          <button class="btn primary" id="toMenu">Lanjut</button>
+        </div>
+      </section>
+
+      <nav id="nav">
+        <button data-nav="menu"><i data-ic="home"></i><span>Home</span></button>
+        <button data-nav="songs"><i data-ic="music"></i><span>Lagu</span></button>
+        <button data-nav="mgScr"><i data-ic="joy"></i><span>Main</span></button>
+        <button data-nav="shopScr"><i data-ic="shop"></i><span>Toko</span></button>
+        <button data-nav="themeScr"><i data-ic="palette"></i><span>Tema</span></button>
+      </nav>
+
+      <div id="sheet" class="hidden"><div class="sheetBox" id="sheetBox"></div></div>
+
+      <div id="unbox" class="hidden">
+        <div class="rays"></div>
+        <div class="ubCard" id="ubCard"></div>
+      </div>
+      <div id="toast"></div>
+    </div>
+    <script>
+      window.__booting = true;
+      setTimeout(function () {
+        if (!window.__introAlive) {
+          window.__booting = false;
+          document.body.classList.remove('booting');
+          var i = document.getElementById('intro');
+          if (i) i.remove();
+        }
+      }, 6000);
+    </script>
+    <script src="js/lib/three.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/pitch.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/themefx.js"></script>
+    <script src="js/dragon3.js"></script>
+    <script src="js/bg3d.js"></script>
+    <script src="js/legend3d.js"></script>
+    <script src="js/cover.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/minigames.js"></script>
+    <script src="js/diag.js"></script>
+    <script src="js/intro.js"></script>
+  </body>
+</html>

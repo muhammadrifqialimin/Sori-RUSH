@@ -1,0 +1,8 @@
+Komponen pihak ketiga di folder ini (keduanya berlisensi Apache License 2.0, teks lisensi lengkap: LICENSE-basic-pitch.txt)
+
+- Basic Pitch (model & kode inferensi) — Copyright 2022 Spotify AB
+  https://github.com/spotify/basic-pitch-ts
+- TensorFlow.js (@tensorflow/tfjs 3.x) — Copyright Google LLC
+  https://github.com/tensorflow/tfjs
+
+bp.min.js adalah gabungan (bundle) kedua pustaka di atas tanpa perubahan isi.
